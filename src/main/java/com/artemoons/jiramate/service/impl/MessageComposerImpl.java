@@ -45,7 +45,7 @@ public class MessageComposerImpl implements MessageComposer {
         Map<String, Double> worklogData = initWorklogMap();
         populateWorklog(worklogData, worklogHours);
 
-        int workHours = new BigDecimal(worktimeResponse.getWorkingTime() / TO_HOURS).intValue();
+        double workHours = BigDecimal.valueOf(worktimeResponse.getWorkingTime() / TO_HOURS).floatValue();
 
         final String[] userWorklogInfo = {""};
         prepareMessageLines(worklogData, workHours, userWorklogInfo);
@@ -67,7 +67,7 @@ public class MessageComposerImpl implements MessageComposer {
         Map<String, Double> worklogData = initWorklogMap();
         populateWorklog(worklogData, worklogHours);
 
-        int workHours = new BigDecimal(worktimeResponse.getWorkingTime() / TO_HOURS).intValue();
+        double workHours = new BigDecimal(worktimeResponse.getWorkingTime() / TO_HOURS).intValue();
 
         final String[] userWorklogInfo = {""};
         prepareMessageLines(worklogData, workHours, userWorklogInfo);
@@ -75,7 +75,7 @@ public class MessageComposerImpl implements MessageComposer {
         return "🤖 Сводка по записям о работе *за неделю*\\.\n\n"
                 + "📅 " + today.getMondayDay() + "\\." + today.getMondayMonth() + "\\." + today.getMondayYear() + " \\- "
                 + today.getSundayDay() + "\\." + today.getSundayMonth() + "\\." + today.getSundayYear() + "\n\n"
-                + "🕗 Рабочих дней: " + worktimeResponse.getWorkingDays() + ", часов: " + workHours + "\\. \n\n"
+                + "🕗 Рабочих дней: " + worktimeResponse.getWorkingDays() + ", часов: " + Double.toString(workHours).replace(".", "\\.") + "\\. \n\n"
                 + userWorklogInfo[0]
                 + "\n↪ [Перейти в Jira](https://jira.cbr.ru/secure/Dashboard.jspa)";
 
@@ -91,15 +91,15 @@ public class MessageComposerImpl implements MessageComposer {
         Map<String, Double> worklogData = initWorklogMap();
         populateWorklog(worklogData, worklogHours);
 
-        int workHours = new BigDecimal(worktimeResponse.getWorkingTime() / TO_HOURS).intValue();
+        double workHours = new BigDecimal(worktimeResponse.getWorkingTime() / TO_HOURS).floatValue();
 
         final String[] userWorklogInfo = {""};
         prepareMessageLines(worklogData, workHours, userWorklogInfo);
 
-        return "🤖 Сводка по записям о работе \n *за месяц*:\n\n"
+        return "🤖 Сводка по записям о работе *за месяц*:\n\n"
                 + "📅 " + today.getStartDay() + "\\." + today.getStartMonth() + "\\." + today.getStartYear() + " \\- "
                 + today.getEndDay() + "\\." + today.getEndMonth() + "\\." + today.getEndYear() + "\n\n"
-                + "🕗 Рабочих дней: " + worktimeResponse.getWorkingDays() + ", часов: " + workHours + "\\. \n\n"
+                + "🕗 Рабочих дней: " + worktimeResponse.getWorkingDays() + ", часов: " + Double.toString(workHours).replace(".", "\\.") + "\\. \n\n"
                 + userWorklogInfo[0]
                 + "\n↪ [Перейти в Jira](https://jira.cbr.ru/secure/Dashboard.jspa)";
 
@@ -186,10 +186,10 @@ public class MessageComposerImpl implements MessageComposer {
      * @param userWorklogInfo users' worklog information
      */
     private static void prepareMessageLines(final Map<String, Double> worklogData,
-                                            final int workingHours,
+                                            final double workingHours,
                                             final String[] userWorklogInfo) {
         worklogData.forEach((key, value) -> {
-            Double timeInHours = value / TO_HOURS;
+            double timeInHours = value / TO_HOURS;
             log.info("{} - {}", key, timeInHours);
 
             String emojiIcon = "✅";
