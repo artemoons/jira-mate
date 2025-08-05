@@ -96,7 +96,7 @@ public class MessageComposerImpl implements MessageComposer {
         final String[] userWorklogInfo = {""};
         prepareMessageLines(worklogData, workHours, userWorklogInfo);
 
-        return "🤖 Сводка по записям о работе \n *за месяц*:\n\n"
+        return "🤖 Сводка по записям о работе *за месяц*:\n\n"
                 + "📅 " + today.getStartDay() + "\\." + today.getStartMonth() + "\\." + today.getStartYear() + " \\- "
                 + today.getEndDay() + "\\." + today.getEndMonth() + "\\." + today.getEndYear() + "\n\n"
                 + "🕗 Рабочих дней: " + worktimeResponse.getWorkingDays() + ", часов: " + workHours + "\\. \n\n"

@@ -47,6 +47,7 @@ Artem Utkin
 
 ## To-Do List
 
+- [ ] Add option to request data for custom dates
 - [ ] Disable SSL once per request?
 - [x] Javadocs in English
 
@@ -61,8 +62,8 @@ Artem Utkin
 
 ## Known issues
 * At some time of testing were found users who had different name to use with Jira API. I don't know why this happened and 
-I didn't ask Jira administrators for more information. If you too can't get worklogs or anything via API by user, try to
-* check its name here: `https://<your-Jira-host>/rest/tempo-core/1/users/search`, `POST` with body: 
+I didn't ask Jira administrators for more information. If you too can't get worklogs or anything via API by user, try to 
+check its name here: `https://<your-Jira-host>/rest/tempo-core/1/users/search`, `POST` with body: 
 ```json
 {
     "keys": [
@@ -70,6 +71,7 @@ I didn't ask Jira administrators for more information. If you too can't get work
     ]
 }
 ```
+* Keep in mind that username keys are case-sensitive
 
 ## License
 

@@ -58,6 +58,10 @@ public class JiraHttpClientImpl implements JiraHttpClient {
     @Value("${integration.jira.user-password}")
     private String userPassword;
 
+    public JiraHttpClientImpl() throws NoSuchAlgorithmException, KeyManagementException {
+        SSLUtil.turnOffSslCheck();
+    }
+
     /**
      * {@inheritDoc}
      */
@@ -65,14 +69,10 @@ public class JiraHttpClientImpl implements JiraHttpClient {
         ResponseEntity<JiraResponse[]> response = new ResponseEntity<>(HttpStatus.NO_CONTENT);
         ObjectMapper mapper = new ObjectMapper();
         try {
-            SSLUtil.turnOffSslCheck();
             response = template.exchange(searchApiUrl,
                     HttpMethod.POST,
                     new HttpEntity<>(mapper.writeValueAsString(payload), getHeaders()),
                     JiraResponse[].class);
-            SSLUtil.turnOnSslChecking();
-        } catch (NoSuchAlgorithmException | KeyManagementException ex) {
-            log.error("Can't disable/enable SSL verification");
         } catch (HttpServerErrorException ex) {
             log.error("Jira API returned error, code: {}", ex.getStatusCode().value());
             throw new RuntimeException("Detailed stacktrace: " + ex.getResponseBodyAsString());
@@ -91,15 +91,11 @@ public class JiraHttpClientImpl implements JiraHttpClient {
         ResponseEntity<WorktimeResponse> response = new ResponseEntity<>(HttpStatus.NO_CONTENT);
         ObjectMapper mapper = new ObjectMapper();
         try {
-            SSLUtil.turnOffSslCheck();
             response = template.exchange(worktimeApiUrl + payloadUrl,
                     HttpMethod.GET,
                     new HttpEntity<>(mapper.writeValueAsString(payload), getHeaders()),
                     WorktimeResponse.class,
                     new HashMap<>());
-            SSLUtil.turnOnSslChecking();
-        } catch (NoSuchAlgorithmException | KeyManagementException ex) {
-            log.error("Can't disable/enable SSL verification");
         } catch (HttpServerErrorException ex) {
             log.error("Jira API returned error, code: {}", ex.getStatusCode().value());
             throw new RuntimeException("Detailed stacktrace: " + ex.getResponseBodyAsString());
